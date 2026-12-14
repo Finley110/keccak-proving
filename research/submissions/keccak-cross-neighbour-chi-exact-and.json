@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Cross-neighbour Keccak chi costs exactly five AND gates per row per direction, ten jointly: no sharing saving",
+  "claim": "XChi.result proves, in core Lean 4.36.0 with imports [], the exact unrestricted XOR-AND complexity of the cross-neighbour (mutual) Keccak chi layer of two states. For n five-bit rows in each of two states X and Y and every budget m, a circuit whose gates are ANDs of wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows and directions free) computes (1) every first-direction bit X_i xor ((not X_{i+1}) and Y_{i+2}) of every row iff 5*n <= m; (2) every partner-direction bit Y_i xor ((not Y_{i+1}) and X_{i+2}) iff 5*n <= m; and (3) both directions jointly iff 10*n <= m. For the full 320-row Keccak-f[1600] layer each direction costs exactly 1,600 AND gates and the joint cross-neighbour layer exactly 3,200: the joint cost is exactly the sum of the separate costs, so no gate sharing between the two directions, across rows, or through deeper circuits saves a single AND gate. These cross-state products are exactly the nonlinear cross terms that appear when two Keccak instances are packed or batched into one circuit (and in two-share masked chi expansions), where each chi product's operands come from different instances; the theorem prices that cross-instance nonlinear layer exactly in both directions.",
+  "novelty": "No credited or open record prices the cross-neighbour chi layer, where each chi product takes its negated neighbour from one state and its second neighbour from a partner state. Credited exact frontiers price chi on a single state (exactly five ANDs per row), joint readouts of two variants of one state (control-gated, forward/inverse, affine-family translates), and masked readouts of one state; in all of those the quadratic monomials live inside one state's coordinates. Here the monomials are cross-state, X_{i+1}Y_{i+2} and Y_{i+1}X_{i+2}, and the new point is that the two directions are polar-incompatible: an F-probe and a G-probe can never isolate the same gate direction, because a+2 = b+1 and a+1 = b+2 cannot both hold in Fin 5, so the 10n second-difference probes form an identity matrix and force 10n gates at arbitrary depth with arbitrary cross-row and cross-direction mixing. The exact joint frontier therefore equals the sum of the two one-direction frontiers, a no-sharing dichotomy for cross-instance chi products that single-state results do not state.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited chi-layer-exact-and-bijective: single-state chi layer exactly five AND gates per row",
+      "relationship": "Prices chi(x) on one state, monomials x_{i+1}x_{i+2} inside one coordinate set. It does not price cross-state monomials X_{i+1}Y_{i+2} or Y_{i+1}X_{i+2}, nor the joint two-direction frontier. Cited, not depended on."
+    },
+    {
+      "reference": "keccak-proving credited keccak-joint-chi-gated-chi-exact-and: joint unconditional and control-gated chi exactly ten AND gates per row",
+      "relationship": "Both variants read one state plus a control bit and share the five chi products, saving 960 gates against separate evaluation. Here the two directions share nothing: joint cost is exactly the sum, and there is no control bit. Different function family and opposite sharing behaviour."
+    },
+    {
+      "reference": "keccak-proving credited keccak-chi-joint-forward-inverse-exact-ten-per-row: joint chi and inverse chi exactly ten per row",
+      "relationship": "Forward and inverse chi of a single state. The cross-neighbour directions are not inverse or iterate of each other; they are the two orientations of cross-state products between two independent states."
+    },
+    {
+      "reference": "keccak-proving credited keccak-chi-affine-family-exact-and-frontier: chi readout over an affine family of states",
+      "relationship": "Reads chi at subset translates x xor (xor of differences) of one base state; known differences are free. Cross-neighbour chi is not a translate readout: the second neighbour coordinate itself comes from the partner state, and both orientations are priced jointly and separately."
+    },
+    {
+      "reference": "keccak-proving open PR #844: joint forward-and-derivative chi layer exactly ten AND gates per row",
+      "relationship": "Derivative readout chi(x) xor chi(x xor d) of one state. Cross-neighbour bits are not derivatives or XORs of single-state chi bits; their monomials are cross-state and the two directions are polar-incompatible."
+    },
+    {
+      "reference": "keccak-proving open PR #1339: chi with an arbitrary bit-permutation partner, exact joint AND frontier",
+      "relationship": "Joint chi(x) and chi(pi x) for a bit permutation pi of one state. Here there are two independent states and the neighbour operands themselves cross between them; no permutation of a single state is involved."
+    }
+  ],
+  "research_direction": "Exact AND-gate frontiers for cross-instance Keccak chi products in packed and batched proving: cross-neighbour layer, both directions, no-sharing dichotomy.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202), chi step",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi row bit x_i xor ((not x_{i+1}) and x_{i+2}) whose cross-neighbour form is priced here.",
+        "priority_evidence": "FIPS 202 Section 3.2.4, published August 2015."
+      }
+    ],
+    "discovery_basis": "Swept all 423 research-branch submission slugs, the evidence/bricks index, and 499 open plus 488 merged keccak-proving PR titles on 2026-12-14, plus GitHub issue searches for cross-neighbour, cross-neighbor, mutual, partner-state and coupled chi (zero relevant hits); nearest records are the single-state, gated, forward/inverse, affine-family and derivative frontiers distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-cross-neighbour-chi-exact-and.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-cross-neighbour-chi-exact-and.json --lean; locally the source compiles with Lean 4.36.0, lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the cross-neighbour chi exact frontier (both directions separately and jointly), proved the polar-incompatibility of the two directions in Fin 5, swept slugs, bricks index and PR titles for collisions, and wrote the core-Lean proof with no imports."
+  },
+  "limitations": "Scope is the cross-neighbour chi layer of two states in the free-depth XOR-AND model, for every row count and budget. It does not price multi-round composition, theta/rho/pi/iota (affine or permutations), XOR-gate or depth costs, or wall-clock prover speed; the full-layer numbers are the n = 320 specialization of the row frontier."
+}
