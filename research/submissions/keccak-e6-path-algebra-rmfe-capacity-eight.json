@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "E6 path-algebra RMFE capacity is exactly eight: thirteen paths pack eight Keccak AND channels, nine impossible",
+  "claim": "E6Cap.result proves, in core Lean 4.36.0 with imports [], the exact binary RMFE capacity of the path algebra of the E6 quiver 0->1->2<-3<-4 with 5->2 over GF(2). The algebra has thirteen path coordinates: six vertices, five arrows, and the two length-two paths 0->1->2 and 4->3->2. A packing of k Keccak AND channels is a pair of arbitrary affine encoders E,F from k-bit channel vectors into the thirteen path coordinates and an arbitrary linear decoder functional phi on the algebra such that phi(E(x)F(y)) equals the dot product x_1y_1 xor ... xor x_ky_k for all x,y, where the product is path concatenation (non-composable paths multiply to zero). The theorem is the exact dichotomy: every such packing has k <= 8, and k = 8 is attained. The upper bound regroups the twenty-two composable path pairs into eight rank-one affine products: one group for each of the seven paths not ending at the sink vertex 2, plus a single sink group collecting all six paths ending at 2 against the vertex-2 coordinate of F; a second-derivative probe then forces k <= 8. The attaining packing uses the decoder supported on paths {0->1->2, 1, 3, 4->3->2, 5, 2} and eight coordinate channels, so the arrows and length-two paths buy exactly two channels beyond the six vertex-diagonal channels, and no ninth channel exists at any encoder or decoder choice.",
+  "novelty": "No credited or open record prices the E6 Dynkin path algebra. The new point is the branching sink: six of the thirteen paths end at vertex 2, and in every decoder functional their contributions collapse into a single rank-one term against one coordinate of the second encoder, while the seven remaining paths contribute one rank-one term each, giving an exact eight-channel ceiling strictly between the six vertex-diagonal channels and the thirteen-coordinate dimension. The attaining decoder is supported on the two length-two paths together with four vertex paths, a support pattern that has no analogue in the linear A-type (triangular) algebras, the two-vertex Kronecker algebra, or incidence algebras of posets, where there is no branching vertex at which six paths terminate. Capacity eight at dimension thirteen is therefore a genuinely Dynkin-branching frontier for Keccak AND-channel packing into one algebra product.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving open PR #1358: Kronecker quiver algebra binary RMFE exact classification, two channels at every arrow count",
+      "relationship": "Two vertices with parallel arrows and no composable arrow pairs; capacity two regardless of arrow count. The E6 quiver has six vertices, composable paths of length two, and a branching sink, and its capacity is eight. Different quiver shape and different obstruction."
+    },
+    {
+      "reference": "keccak-proving open PR #1295: triangular-algebra RMFE capacity is exactly four, T3(F2) packs 4 AND channels",
+      "relationship": "The linear A3 path algebra (upper-triangular 3x3 matrices), a chain with no branching. E6 is the branched Dynkin diagram; the sink-collapse grouping and the length-two decoder support do not occur for a chain. Cited, not depended on."
+    },
+    {
+      "reference": "keccak-proving open PR #1293: upper-triangular 2x2 F2 matrix RMFE capacity is exactly two channels",
+      "relationship": "The A2 chain algebra of dimension three. E6 has dimension thirteen, two length-two paths, and capacity eight; not a parameter step of the triangular chain because the branching vertex changes the rank-one grouping."
+    },
+    {
+      "reference": "keccak-proving open PR #1422: incidence-algebra RMFE capacity is exactly three, the V poset packs 3 Keccak AND channels",
+      "relationship": "Incidence algebra of a three-element V poset, where basis elements are comparable pairs. The E6 path algebra basis is paths in a quiver with zero product for non-composable paths, including length-two paths through the branch; capacity eight, not three."
+    },
+    {
+      "reference": "keccak-proving open PR #1541: complete-graph algebra RMFE capacity is exactly n-1",
+      "relationship": "A graph algebra defined by diagonal deletion, with capacity one below the vertex count. E6 path-algebra capacity eight exceeds its six vertices because arrow and length-two coordinates contribute channels; the mechanisms are unrelated."
+    },
+    {
+      "reference": "keccak-proving open PR #1486: A2 preprojective algebra RMFE over GF(2) packs exactly three binary AND channels",
+      "relationship": "Preprojective algebra of type A2, with doubled arrows and a mesh relation. The E6 path algebra has no relations and no doubled arrows; its obstruction is sink collapse, not a preprojective relation."
+    },
+    {
+      "reference": "keccak-proving open PR #1395: square-zero bimodule RMFE capacity is exactly the diagonal rank",
+      "relationship": "Algebras whose radical squares to zero, so no length-two products survive. In the E6 path algebra the two length-two paths are nonzero and are exactly the decoder support that lifts capacity from six to eight, so the square-zero classification does not apply."
+    },
+    {
+      "reference": "keccak-proving open PR #1487: both-orders RMFE capacity of M2(F2) is exactly three",
+      "relationship": "Full 2x2 matrix algebra reading both xy and yx. Here a single product in a thirteen-dimensional path algebra is read by one linear functional; the algebra is neither simple nor a matrix algebra, and capacity is eight."
+    }
+  ],
+  "research_direction": "Exact RMFE capacities of Dynkin path algebras for Keccak AND-channel packing: E6 branching sink collapse, capacity eight at dimension thirteen.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extractable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi AND products whose channels are packed into one algebra multiplication.",
+        "priority_evidence": "FIPS 202, published August 2015."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Path_algebra",
+        "title": "Path algebra",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Standard definition of the path algebra of a quiver, with basis the paths and zero product for non-composable paths, applied here to the E6 Dynkin quiver.",
+        "priority_evidence": "Path algebras and Dynkin diagrams are classical representation theory, predating this submission by decades."
+      }
+    ],
+    "discovery_basis": "Swept 430 research-branch submission slugs, the live bricks index (388 keccak-proving bricks, queries for path algebra, Dynkin and quiver all zero matches), and 1,543 GitHub PR titles (778 open, 495 merged) plus targeted GitHub searches for path algebra, Dynkin, E6 RMFE and quiver on 2026-12-15; nearest records are the Kronecker, triangular, incidence, complete-graph, preprojective, square-zero and matrix-algebra capacities distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-e6-path-algebra-rmfe-capacity-eight.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-e6-path-algebra-rmfe-capacity-eight.json --lean; locally the source compiles with Lean 4.36.0, lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the E6 path algebra as an unpriced Dynkin RMFE target, found the sink-collapse rank-one regrouping of the twenty-two composable path pairs, constructed the eight-channel packing with length-two decoder support, swept slugs, bricks and PR titles for collisions, and wrote the core-Lean proof with no imports."
+  },
+  "limitations": "Scope is one product in the E6 path algebra over GF(2) with affine encoders and a linear decoder functional, for the stated quiver orientation. It does not price other quivers or orientations, nonlinear decoders, multiple products, or the binary-polynomial RMFE width d*(k); the eight-channel packing is an algebra-capacity frontier, not a claim that width-thirteen packing beats polynomial RMFE at k = 8."
+}
