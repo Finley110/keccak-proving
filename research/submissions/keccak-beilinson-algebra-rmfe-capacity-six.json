@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Beilinson algebra RMFE capacity is exactly EthLib Keccak L: fifteen basis paths pack k AND channels iff k<=L, L+1 impossible, 0 hypotheses (formal)",
+  "claim": "BeilCap.result proves, in Lean 4.36.0 importing the pinned EthLib.Cryptography.Hash.Keccak, the exact binary RMFE capacity of the Beilinson algebra of the projective plane over GF(2), with no hypotheses: k Keccak AND channels pack into one Beilinson multiplication iff k <= EthLib.Cryptography.Hash.Keccak.L, the pinned FIPS 202 parameter l (lane width 2^l = 64). The algebra is the endomorphism algebra of O + O(1) + O(2) on P2: three vertex idempotents, three arrows 0->1, three arrows 1->2, and six symmetric length-two paths c_ij (i<=j), with commutativity relations b_j a_i = b_i a_j collapsing the nine arrow compositions to the six c_ij; dimension fifteen. A packing is a pair of arbitrary affine encoders E,F from k-bit channel vectors into the fifteen basis coordinates and an arbitrary linear decoder functional phi such that phi(E(x)F(y)) equals the dot product of x and y for all x,y. The upper bound regroups the thirty-six composable basis pairs into L rank-one affine products: the vertex-0 row, the vertex-1 row, the three arrow rows out of vertex 0, and one merged factor collecting all ten basis elements ending at vertex 2 against the single vertex-2 coordinate of F; a second-derivative probe then forces k <= L, so L+1 channels are impossible for every encoder and decoder choice. Capacity L is attained by coordinate channels on {0,1,2,a0,a1,a2} against {0,1,2,b0,b1,b2} with decoder supported on {0,1,2,c00,c11,c22}, and padding gives every k <= L, completing the exact iff classification against the pinned Keccak parameter.",
+  "novelty": "No credited or open record prices the Beilinson algebra, the tilting algebra of the projective plane. The new point is relation-driven: commutativity relations identify the nine length-two arrow compositions into the six-dimensional symmetric square, yet capacity is exactly the pinned Keccak parameter L, nine below the fifteen-coordinate dimension. The obstruction is a vertex-2 collapse: all ten basis elements ending at vertex 2 (the idempotent, three incoming arrows, six symmetric length-two paths) share the single product column of the vertex-2 idempotent, so they contribute one rank-one term jointly, while the vertex-0 row, vertex-1 row and three outgoing arrow rows contribute one each. The attaining decoder is supported on the three vertex idempotents and the three diagonal symmetric paths c00,c11,c22, using the symmetric-square block diagonally. This is not a path algebra (relations are present and load-bearing in the basis), not a triangular or Kronecker chain, and not an incidence algebra: the triple-arrow, commutativity-relation, symmetric-square structure is the frontier.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1907 (closed, intake-invalid 2026-12-18): E6 path-algebra RMFE capacity is exactly eight, thirteen paths pack eight Keccak AND channels",
+      "relationship": "Path algebra of the branched E6 Dynkin quiver, no relations, dimension thirteen, capacity eight. The Beilinson algebra has triple arrows and commutativity relations with a symmetric-square length-two block, dimension fifteen, capacity six; the collapse is at a vertex reached by ten basis elements, and the decoder uses diagonal symmetric paths. Different algebra family and obstruction. #1907 was stopped at intake because its root statement used no upstream declaration; this submission anchors its exact threshold in the pinned EthLib Keccak parameter L instead of a bare numeral."
+    },
+    {
+      "reference": "keccak-proving open PR #1358: Kronecker quiver algebra binary RMFE exact classification, two channels at every arrow count",
+      "relationship": "Two vertices, parallel arrows, no composable arrow pairs, capacity two. Beilinson has three vertices, composable arrows in both steps and relations between their compositions; capacity six. The Kronecker classification does not apply once length-two paths exist."
+    },
+    {
+      "reference": "keccak-proving open PR #1295 / #1848: triangular-algebra RMFE capacity is exactly four, T3(F2) packs 4 AND channels",
+      "relationship": "Linear A3 path algebra, single arrows, dimension six, capacity four. Beilinson has triple arrows at each step and commutativity relations, dimension fifteen, capacity six; not a parameter step of the triangular chain because arrow multiplicity and relations change both basis and grouping."
+    },
+    {
+      "reference": "keccak-proving open PR #1422: incidence-algebra RMFE capacity is exactly three, the V poset packs 3 Keccak AND channels",
+      "relationship": "Incidence algebra of a poset, basis comparable pairs. Beilinson basis is quiver paths modulo commutativity relations, including a symmetric-square block that no poset incidence algebra has; capacity six, not three."
+    },
+    {
+      "reference": "keccak-proving open PR #1486 / #1950: A2 preprojective algebra RMFE over GF(2) packs exactly three binary AND channels",
+      "relationship": "Preprojective algebra with doubled arrows and a mesh relation, dimension six, capacity three. Beilinson arrows go one way in two triple steps with commutativity relations and no mesh relation; dimension fifteen, capacity six."
+    },
+    {
+      "reference": "keccak-proving open PR #1541: complete-graph algebra RMFE capacity is exactly n-1",
+      "relationship": "Graph algebra by diagonal deletion, capacity one below vertex count. Beilinson capacity six is twice its three vertices, attained through arrow and symmetric-path coordinates; mechanisms unrelated."
+    },
+    {
+      "reference": "keccak-proving open PR #1395: square-zero bimodule RMFE capacity is exactly the diagonal rank",
+      "relationship": "Radical square zero, so no length-two products survive. In the Beilinson algebra length-two symmetric paths are nonzero and their diagonal c00,c11,c22 are exactly half the attaining decoder support, so the square-zero classification does not apply."
+    },
+    {
+      "reference": "keccak-proving open PR #1961 / #1916: 0-Hecke algebra H3(0) RMFE capacity at dimension six",
+      "relationship": "0-Hecke algebra of S3, dimension six, a Coxeter-theoretic algebra with quadratic relations pi^2=pi. Beilinson is a tilting algebra of P2 of dimension fifteen with commutativity relations; capacity six is a channel count, not the dimension, and the families share no presentation."
+    }
+  ],
+  "research_direction": "Exact RMFE capacities of tilting algebras for Keccak AND packing: Beilinson algebra of P2, capacity exactly EthLib Keccak L at dimension fifteen.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extractable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi AND products whose channels are packed into one algebra multiplication.",
+        "priority_evidence": "FIPS 202, published August 2015."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01681436",
+        "title": "Coherent sheaves on P^n and problems in linear algebra",
+        "authors": [
+          "A. A. Beilinson"
+        ],
+        "relationship": "Introduces the tilting bundle O + O(1) + O(2) on the projective plane whose endomorphism algebra is priced here.",
+        "priority_evidence": "Funktsional. Anal. i Prilozhen. 12(3), 68-69, published 1978; DOI 10.1007/BF01681436."
+      }
+    ],
+    "discovery_basis": "Swept 453 research-branch submission slugs, the bricks index (388 keccak-proving bricks), and 1,967 GitHub PR titles (union of fresh sweeps to PR #1971, 585 open) plus targeted GitHub searches for beilinson, projective plane algebra, tilting algebra and symmetric square algebra, all zero matches, on 2026-12-15; nearest records are the E6 path-algebra, Kronecker, triangular, incidence, preprojective, complete-graph, square-zero and 0-Hecke capacities distinguished in prior_art. Re-swept 2026-12-18: novelty index beilinson 0 hits excluding own candidate, ledger no beilinson/tilting slug, GitHub keccak-proving beilinson search 0 PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-beilinson-algebra-rmfe-capacity-six.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-beilinson-algebra-rmfe-capacity-six.json --lean; locally the assembled import+source compiles in the EthLib environment with Lean 4.36.0, lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the Beilinson algebra of P2 as an unpriced tilting-algebra RMFE target, found the vertex-2 collapse rank-one regrouping of the thirty-six composable basis pairs, constructed the six-channel packing with diagonal symmetric-path decoder support, proved the exact iff classification for all k, swept slugs, bricks and PR titles for collisions, and anchored the exact threshold in the pinned EthLib Keccak parameter L and wrote the Lean proof."
+  },
+  "limitations": "Scope is one product in the Beilinson algebra over GF(2) with affine encoders and a linear decoder functional. It does not price other tilting algebras, other characteristics, nonlinear decoders, multiple products, or the binary-polynomial RMFE width d*(k); the six-channel packing is an algebra-capacity frontier, not a claim that dimension-fifteen packing beats polynomial RMFE at k = 6."
+}
