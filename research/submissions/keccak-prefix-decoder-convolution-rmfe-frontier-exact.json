@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Prefix-decoder convolution RMFE frontier exact: first-w readout packs EthLib Keccak L channels iff w>=L (formal)",
+  "claim": "PrefixRmfe.result proves, in Lean 4.36.0 importing the pinned EthLib.Cryptography.Hash.Keccak, the exact frontier for convolution RMFE packing of Keccak AND channels when the decoder is the prefix functional, XORing only the first w coefficients of the unreduced GF(2)[t] product, with arbitrary linear encoders of width w+t: for every prefix length w and excess width t, L = EthLib.Cryptography.Hash.Keccak.L channels pack iff L <= w. Excess width buys nothing: the prefix readout depends only on the first w coefficients of the first encoder, so packing forces that read-off to be injective and L <= w at any width w+t. The bound is attained at width exactly w by e_j = t^j and f_j = t^(w-1-j) + t^(w-j) (second term dropped for j=0): the shifted prefix readout of the second encoder telescopes, cancelling every cross term and leaving exactly the diagonal dot product. This prices the decoder side of GF(2)[t] RMFE width d*(k): a prefix/truncated-accumulation decoder needs prefix length at least the channel count, independent of how much wider the operands are.",
+  "novelty": "No credited or open record prices a prefix (initial-segment) decoder functional in convolution RMFE packing. Nearest records constrain encoders (periodic columns, even-parity zero-checksum columns, palindromic reflection, shift-equivariance) or other decoder supports (even-support parity readout, prescribed-zero encoder divisibility, unrestricted single-functional width k, scalar parity). Here encoders are arbitrary and the decoder is fixed to the all-ones functional on the first w product coefficients; the exact frontier is L <= w at every excess width t, proved by injectivity into the w-coefficient read-off and attained by a telescoping (1+t)-factor second encoder. Distinct from truncated-polynomial algebra RMFE (quotient ring F2[t]/(t^m), different product) and from two-product width floors.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1241: Single-functional convolution RMFE exact widths: k on both sides",
+      "relationship": "Unrestricted decoder functional attains width k. Fixing the functional to the prefix all-ones readout adds the independent constraint w >= L that no excess operand width can compensate."
+    },
+    {
+      "reference": "keccak-proving PR #2159: decoder even-support parity frontier",
+      "relationship": "Even-support restricts readout to even-index coefficients. The prefix functional reads an initial segment with all coefficients present; the obstruction is read-off injectivity in w coefficients and attainment is by telescoping, not parity."
+    },
+    {
+      "reference": "keccak-proving PR #2425: Even-parity encoder convolution RMFE width exactly L+1 (merit-rejected)",
+      "relationship": "Encoder-side zero-checksum constraint, merit-rejected as encoder-constraint family. Here encoders are arbitrary; only the decoder functional is fixed, a different structural family."
+    },
+    {
+      "reference": "keccak-proving PR #873: scalar parity width k/k+1",
+      "relationship": "Scalar parity readout is a single parity functional. The prefix functional sums w consecutive product coefficients; frontier is in prefix length w versus excess width, exact iff L <= w."
+    },
+    {
+      "reference": "keccak-proving PR #1328: Truncated-polynomial RMFE width floor d >= 2k-1",
+      "relationship": "Truncated algebra changes the product itself (quotient F2[t]/(t^m)). Here the product is the unreduced convolution and only the decoder readout is truncated to its first w coefficients."
+    },
+    {
+      "reference": "keccak-proving PR #1259: Two-product binary RMFE width floor k-1",
+      "relationship": "Two multiplications relax width. Here one multiplication with a fixed prefix decoder: prefix length, not product count or width, is the binding resource."
+    },
+    {
+      "reference": "keccak-proving PR #3775: Readout-subset RMFE frontier (closed, merit-rejected 0 points 2026-12-24)",
+      "relationship": "Arbitrary decoder function of a chosen coefficient subset recovering the channel vector, with opening floor k<=m and width floor k+1. Here the decoder is the single fixed all-ones prefix functional recovering only the scalar dot product, encoders arbitrary of width w+t, and the exact frontier is L<=w attained at width exactly w by telescoping; no channel-vector recovery and no subset choice."
+    }
+  ],
+  "research_direction": "Exact RMFE frontier under a prefix (initial-segment) decoder functional for Keccak AND packing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extractable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi AND products whose channels are packed, and the parameter l = L with lane width 2^L = 64.",
+        "priority_evidence": "FIPS 202, published August 2015."
+      }
+    ],
+    "discovery_basis": "Swept local novelty index (prefix decoder convolution coefficients, truncated decoder low coefficients, first coefficients readout, accumulation decoder, hankel decoder functional, window decoder: no direct collision; nearest truncated-algebra #1328, even-support decoder, two-product #1259), ledger.md (no prefix-decoder slug), and GitHub search/issues on MuncleUscles/keccak-proving (prefix decoder, low coefficients decoder, initial segment decoder, truncated readout, prefix readout rmfe: no prefix-functional RMFE frontier), on 2026-12-23."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-prefix-decoder-convolution-rmfe-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-prefix-decoder-convolution-rmfe-frontier-exact.json --lean; locally the assembled import+source compiles in the EthLib environment with Lean 4.36.0, lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the prefix decoder functional as an unpriced RMFE readout structure, proved the read-off injectivity lower bound against arbitrary encoders at any excess width, constructed the telescoping second encoder attaining the frontier, anchored the exact threshold in the pinned EthLib Keccak parameter L with the root statement written out without candidate definitions, swept the novelty index, ledger and GitHub for collisions, and wrote the Lean proof."
+  },
+  "limitations": "Scope is linear encoders of width w+t and the fixed prefix decoder on the first w unreduced convolution coefficients, at channel count L. It does not price prefix lengths beyond operand width (w > width, where Hankel rank falls again), nonlinear encoders, or field (reduced) RMFE under prefix readout."
+}
